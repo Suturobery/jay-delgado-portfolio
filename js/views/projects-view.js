@@ -3,9 +3,18 @@
 function renderProjectCard(project) {
   const stack = project.stack.map((item) => `<li>${item}</li>`).join('');
   const preview = project.images[0];
-  const liveSite = project.liveUrl
-    ? `<a class="project-live mono" href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">Live site <b aria-hidden="true">↗</b></a>`
-    : '';
+  const links = [
+    project.liveUrl
+      ? `<a class="project-live mono" href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">Live site <b aria-hidden="true">↗</b></a>`
+      : '',
+    project.repoUrl
+      ? `<a class="project-live mono" href="${project.repoUrl}" target="_blank" rel="noopener noreferrer">GitHub <b aria-hidden="true">↗</b></a>`
+      : '',
+    project.downloadUrl
+      ? `<a class="project-live mono" href="${project.downloadUrl}" target="_blank" rel="noopener noreferrer">Download <b aria-hidden="true">↗</b></a>`
+      : '',
+  ].filter(Boolean).join('');
+  const linkRow = links ? `<div class="project-links">${links}</div>` : '';
 
   return `
     <article class="project-card reveal">
@@ -18,7 +27,7 @@ function renderProjectCard(project) {
         <span class="view-project mono">View ${project.images.length} screens <b>↗</b></span>
       </button>
       <div class="project-body">
-        <div><h3>${project.title}</h3><p>${project.description}</p>${liveSite}</div>
+        <div><h3>${project.title}</h3><p>${project.description}</p>${linkRow}</div>
         <ul class="project-stack mono">${stack}</ul>
       </div>
     </article>`;
