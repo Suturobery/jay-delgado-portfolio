@@ -156,25 +156,33 @@ h1, h2, h3, p { margin-top: 0; }
 .year-selector button:last-child { border-right: 0; }
 .year-selector button:hover, .year-selector button[aria-selected="true"] { background: var(--paper); color: var(--ink); }
 .contribution-shell { max-width: 780px; margin: clamp(3rem, 6vw, 6rem) auto 0; padding: 1.35rem 1.4rem 1rem; border: 1px solid var(--line-dark); overflow-x: auto; }
-.contribution-months { display: grid; grid-template-columns: repeat(12, 1fr); min-width: 686px; margin: 0 0 .45rem 2.2rem; color: var(--muted); font-size: .57rem; }
+.contribution-months { display: grid; grid-template-columns: repeat(var(--weeks, 53), 10px); gap: 3px; min-width: 686px; margin: 0 0 .5rem 2.2rem; color: var(--muted); font-size: .57rem; }
+.contribution-months span { white-space: nowrap; overflow: visible; line-height: 1; }
 .contribution-body { display: flex; align-items: stretch; gap: .55rem; min-width: 721px; }
-.contribution-days { width: 1.65rem; display: grid; grid-template-rows: repeat(7, 1fr); color: var(--muted); font-size: .53rem; }
+.contribution-days { width: 1.65rem; display: grid; grid-template-rows: repeat(7, 10px); row-gap: 3px; align-items: center; color: var(--muted); font-size: .53rem; line-height: 1; }
 .contribution-days span:nth-child(1) { grid-row: 2; }
 .contribution-days span:nth-child(2) { grid-row: 4; }
 .contribution-days span:nth-child(3) { grid-row: 6; }
 .contribution-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 10px); grid-auto-columns: 10px; gap: 3px; }
-.contribution-cell { width: 10px; height: 10px; background: #242423; }
+.contribution-cell { width: 10px; height: 10px; border-radius: 2px; background: #242423; transition: transform .1s ease, outline-color .1s ease; }
 .contribution-cell.level-1 { background: #63635f; }
 .contribution-cell.level-2 { background: #94948e; }
 .contribution-cell.level-3 { background: #c6c6bf; }
 .contribution-cell.level-4 { background: var(--paper); }
+.contribution-cell:not(.contribution-cell--empty):hover,
+.contribution-cell:not(.contribution-cell--empty):focus-visible { outline: 1px solid rgba(246,246,242,.85); outline-offset: 1px; position: relative; z-index: 2; }
 .contribution-cell--empty { background: transparent; pointer-events: none; }
-.contribution-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-width: 686px; margin-top: .9rem; margin-left: 2.2rem; color: var(--muted); font-size: .54rem; }
-.contribution-legend { display: flex; align-items: center; gap: .3rem; }
-.contribution-legend i { width: 10px; height: 10px; display: inline-block; background: #242423; }
+.contribution-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-width: 686px; margin-top: .95rem; margin-left: 2.2rem; color: var(--muted); font-size: .54rem; }
+.contribution-legend { display: flex; align-items: center; gap: .25rem; }
+.contribution-legend i { width: 10px; height: 10px; display: inline-block; border-radius: 2px; background: #242423; }
 .contribution-legend i:nth-of-type(2) { background: #63635f; }
 .contribution-legend i:nth-of-type(3) { background: #94948e; }
-.contribution-legend i:nth-of-type(4) { background: var(--paper); }
+.contribution-legend i:nth-of-type(4) { background: #c6c6bf; }
+.contribution-legend i:nth-of-type(5) { background: var(--paper); }
+.contribution-tooltip { position: fixed; z-index: 40; left: 0; top: 0; padding: .42rem .68rem; border: 1px solid rgba(246,246,242,.22); border-radius: 4px; background: #1b1b1a; color: var(--soft); font: .62rem/1.3 var(--mono); white-space: nowrap; pointer-events: none; box-shadow: 0 8px 24px rgba(0,0,0,.55); opacity: 0; transform: translate(-50%, calc(-100% - 9px)); transition: opacity .12s ease; }
+.contribution-tooltip strong { color: var(--paper); font-weight: 500; }
+.contribution-tooltip::after { content: ""; position: absolute; left: calc(50% + var(--arrow-offset, 0px)); top: 100%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: #1b1b1a; }
+.contribution-tooltip.is-visible { opacity: 1; }
 
 .experience-section { border-top: 1px solid var(--line-dark); }
 .experience-heading { padding-bottom: clamp(2.7rem, 6vw, 6rem); }
@@ -265,11 +273,11 @@ h1, h2, h3, p { margin-top: 0; }
   .activity-controls { justify-items: start; margin-top: 1.5rem; }
   .github-profile-link { margin: 0; }
   .contribution-shell { margin-top: 3rem; padding: .8rem; overflow: hidden; }
-  .contribution-months { min-width: 0; margin-left: calc(1.3rem + .35rem); margin-bottom: .3rem; font-size: clamp(.42rem, 1.6vw, .57rem); }
+  .contribution-months { grid-template-columns: repeat(var(--weeks, 53), minmax(0, 1fr)); gap: clamp(1px, .35vw, 3px); min-width: 0; margin-left: calc(1.3rem + .35rem); margin-bottom: .35rem; font-size: clamp(.42rem, 1.6vw, .57rem); }
   .contribution-body { min-width: 0; gap: .35rem; }
-  .contribution-days { width: 1.3rem; min-width: 1.3rem; font-size: clamp(.4rem, 1.45vw, .53rem); }
+  .contribution-days { width: 1.3rem; min-width: 1.3rem; grid-template-rows: repeat(7, minmax(0, 1fr)); row-gap: clamp(1px, .35vw, 3px); font-size: clamp(.4rem, 1.45vw, .53rem); }
   .contribution-grid { min-width: 0; flex: 1; grid-template-rows: repeat(7, minmax(0, 1fr)); grid-auto-columns: minmax(0, 1fr); gap: clamp(1px, .35vw, 3px); aspect-ratio: 7.5 / 1; }
-  .contribution-cell { width: auto; height: auto; }
+  .contribution-cell { width: auto; height: auto; border-radius: 1.5px; }
   .contribution-footer { min-width: 0; margin: .65rem 0 0 calc(1.3rem + .35rem); font-size: clamp(.42rem, 1.5vw, .54rem); }
   .contribution-legend { gap: .18rem; }
   .contribution-legend i { width: clamp(5px, 1.5vw, 10px); height: clamp(5px, 1.5vw, 10px); }

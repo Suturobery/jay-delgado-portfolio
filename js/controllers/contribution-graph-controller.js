@@ -8,6 +8,7 @@ const LIVE_API_URL = `https://github-contributions-api.jogruber.de/v4/${GITHUB_U
 const contributionGrid = document.getElementById('contribution-grid');
 const contributionSummary = document.getElementById('contribution-summary');
 const contributionShell = contributionGrid?.closest('.contribution-shell');
+const contributionMonths = contributionShell?.querySelector('.contribution-months');
 const yearButtons = document.querySelectorAll('[data-year]');
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -16,6 +17,50 @@ let activeYear = document.querySelector('[data-year][aria-selected="true"]')?.da
 let contributionYears = {};
 let localYears = null;
 let liveYears = null;
+
+// Instant GitHub-style floating tooltip (viewport-clamped so it never clips).
+const tooltipEl = document.createElement('div');
+tooltipEl.className = 'contribution-tooltip';
+tooltipEl.setAttribute('role', 'tooltip');
+tooltipEl.setAttribute('aria-hidden', 'true');
+document.body.appendChild(tooltipEl);
+
+function formatDateLabel(isoDate) {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  return `${MONTH_NAMES[m - 1]} ${d}, ${y}`;
+}
+
+function showTooltip(cell) {
+  if (!cell || !cell.dataset.date) return;
+  const count = Number(cell.dataset.count) || 0;
+  const dateLabel = formatDateLabel(cell.dataset.date);
+  const countText = count === 0
+    ? 'No contributions'
+    : `${count.toLocaleString()} contribution${count === 1 ? '' : 's'}`;
+
+  tooltipEl.innerHTML = '';
+  const strong = document.createElement('strong');
+  strong.textContent = countText;
+  tooltipEl.append(strong, ` on ${dateLabel}`);
+
+  const rect = cell.getBoundingClientRect();
+  tooltipEl.classList.add('is-visible');
+  tooltipEl.setAttribute('aria-hidden', 'false');
+
+  const tipWidth = tooltipEl.offsetWidth;
+  const margin = 10;
+  const centerX = rect.left + rect.width / 2;
+  const clampedX = Math.max(margin + tipWidth / 2, Math.min(window.innerWidth - margin - tipWidth / 2, centerX));
+
+  tooltipEl.style.left = `${clampedX}px`;
+  tooltipEl.style.top = `${rect.top}px`;
+  tooltipEl.style.setProperty('--arrow-offset', `${Math.round(centerX - clampedX)}px`);
+}
+
+function hideTooltip() {
+  tooltipEl.classList.remove('is-visible');
+  tooltipEl.setAttribute('aria-hidden', 'true');
+}
 
 function mergeContributionSources() {
   const merged = {};
@@ -37,13 +82,6 @@ function mergeContributionSources() {
   }
 
   contributionYears = merged;
-}
-
-function formatContributionTooltip(day) {
-  const [y, m, d] = day.date.split('-').map(Number);
-  const labelDate = `${MONTH_NAMES[m - 1]} ${d}, ${y}`;
-  if (!day.count) return `No contributions on ${labelDate}`;
-  return `${day.count} contribution${day.count === 1 ? '' : 's'} on ${labelDate}`;
 }
 
 function normalizeLiveApiPayload(payload) {
@@ -95,10 +133,42 @@ function createEmptyCell() {
   return spacer;
 }
 
+function renderMonthLabels(weeks) {
+  if (!contributionMonths || !Array.isArray(weeks) || weeks.length === 0) return;
+
+  contributionMonths.style.setProperty('--weeks', String(weeks.length));
+  const fragment = document.createDocumentFragment();
+  const seenMonths = new Set();
+
+  weeks.forEach((week, weekIndex) => {
+    if (!Array.isArray(week) || week.length === 0) return;
+    // Place each month label above the week where its 1st day appears (and Jan at week 0).
+    const markerDay = weekIndex === 0
+      ? week[0]
+      : week.find((day) => day.date.endsWith('-01'));
+    if (!markerDay) return;
+
+    const monthIndex = Number(markerDay.date.slice(5, 7)) - 1;
+    if (seenMonths.has(monthIndex)) return;
+    seenMonths.add(monthIndex);
+
+    const label = document.createElement('span');
+    label.textContent = MONTH_NAMES[monthIndex];
+    label.style.gridColumn = String(weekIndex + 1);
+    label.style.gridRow = '1';
+    fragment.appendChild(label);
+  });
+
+  contributionMonths.replaceChildren(fragment);
+}
+
 function renderContributionYear(year) {
   if (!contributionGrid) return;
   const data = contributionYears[year];
   if (!data || !Array.isArray(data.weeks)) return;
+
+  hideTooltip();
+  renderMonthLabels(data.weeks);
 
   const fragment = document.createDocumentFragment();
 
@@ -114,8 +184,14 @@ function renderContributionYear(year) {
     week.forEach((day) => {
       const cell = document.createElement('span');
       const level = Number(day.level) || 0;
+      const count = Number(day.count) || 0;
       cell.className = `contribution-cell${level ? ` level-${level}` : ''}`;
-      cell.title = formatContributionTooltip(day);
+      cell.dataset.date = day.date;
+      cell.dataset.count = String(count);
+      cell.setAttribute(
+        'aria-label',
+        `${count === 0 ? 'No contributions' : `${count} contribution${count === 1 ? '' : 's'}`} on ${formatDateLabel(day.date)}`,
+      );
       fragment.appendChild(cell);
     });
 
@@ -151,6 +227,30 @@ function renderFallbackGrid(year) {
   if (contributionSummary) {
     contributionSummary.textContent = `View ${year} activity on github.com/${GITHUB_USERNAME}`;
   }
+}
+
+if (contributionGrid) {
+  contributionGrid.addEventListener('pointerover', (event) => {
+    const cell = event.target.closest('.contribution-cell:not(.contribution-cell--empty)');
+    if (cell) showTooltip(cell);
+  });
+
+  contributionGrid.addEventListener('pointerout', (event) => {
+    const next = event.relatedTarget;
+    if (!next || !contributionGrid.contains(next) || !next.closest('.contribution-cell:not(.contribution-cell--empty)')) {
+      hideTooltip();
+    }
+  });
+
+  contributionGrid.addEventListener('click', (event) => {
+    const cell = event.target.closest('.contribution-cell:not(.contribution-cell--empty)');
+    if (cell) showTooltip(cell);
+  });
+
+  window.addEventListener('scroll', hideTooltip, { passive: true });
+  document.addEventListener('pointerdown', (event) => {
+    if (!contributionGrid.contains(event.target)) hideTooltip();
+  });
 }
 
 async function loadLocalSnapshot() {
