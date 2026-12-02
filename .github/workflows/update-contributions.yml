@@ -1,0 +1,42 @@
+name: Update GitHub Contributions
+
+on:
+  schedule:
+    # Run daily at 00:00 UTC (08:00 PHT)
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-contributions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch GitHub contribution calendar
+        env:
+          # Optional: add a read-only Personal Access Token as repo secret CONTRIB_TOKEN
+          # if you also want private-repository contribution counts included.
+          GITHUB_TOKEN: ${{ secrets.CONTRIB_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: Suturobery
+        run: python3 tools/fetch_contributions.py
+
+      - name: Commit updated contributions.json if changed
+        run: |
+          if git diff --quiet data/contributions.json; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/contributions.json
+          git commit -m "chore: update GitHub contribution activity"
+          git push
