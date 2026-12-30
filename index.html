@@ -3,302 +3,244 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Jay Delgado — Full-Stack Web & Desktop Developer and Creator of PixelForge AI. Building practical web applications, role-based management systems, and local-first desktop tools. Open to remote work & freelance projects.">
-  <title>Jay Delgado — Full-Stack Web &amp; Desktop Developer</title>
+  <title>Jay Delgado, Full-Stack Developer with AI Integration</title>
+  <meta name="description" content="Jay Delgado is a full-stack developer in the Philippines who builds web apps, desktop software and chatbots that use AI APIs. Creator of PixelForge AI. Open to remote work.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <script>
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+    } catch { /* follow the device setting */ }
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://suturobery.github.io/jay-delgado-portfolio/">
+  <meta property="og:title" content="Jay Delgado, Full-Stack Developer with AI Integration">
+  <meta property="og:description" content="Web apps, desktop software and chatbots that use AI APIs. Creator of PixelForge AI. Open to remote work.">
+  <meta property="og:image" content="https://suturobery.github.io/jay-delgado-portfolio/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261202c">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261231e">
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="Jay Delgado home">JD<span>.</span></a>
-    <nav class="desktop-nav" aria-label="Primary navigation">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#repositories">GitHub</a>
-      <a href="#experience">Experience</a>
-    </nav>
-    <a class="header-contact" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
-    <button id="menu-btn" class="menu-button" type="button" aria-label="Open navigation" aria-controls="mobile-menu" aria-expanded="false">
-      <span></span><span></span>
+    <a class="wordmark" href="#top">Jay Delgado</a>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch between light and dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
     </button>
-    <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
+    <button id="menu-btn" class="menu-button" type="button" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
       <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#repositories">GitHub</a>
-      <a href="#experience">Experience</a>
+      <a href="#github">GitHub</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="main-content">
-    <section id="top" class="hero">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-meta mono">Based in Antique, PH <span>•</span> Creator of PixelForge AI <span>•</span> Open to remote work &amp; freelance projects</div>
-      <div class="hero-copy">
-        <p class="eyebrow reveal">Full-Stack Web &amp; Desktop Developer <span>—</span> 2026</p>
-        <h1 class="reveal">Building<br><em>useful</em> software.</h1>
-        <div class="hero-bottom reveal">
-          <p>Jay Delgado builds practical web applications, role-based management systems, and local-first desktop tools — including the open-source PixelForge AI studio. Open to remote work &amp; freelance projects.</p>
-          <div class="hero-actions">
-            <a class="button button-light" href="#work">See selected work <span aria-hidden="true">↓</span></a>
-            <a class="button button-outline" href="assets/Jay_Delgado_Resume.pdf" download>Download resume <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
+    <section class="hero">
+      <h1>Full-stack developer with AI integration</h1>
+      <p class="hero-intro">I’m Jay, an IT graduate and freelance developer in Antique, Philippines. I build web apps, desktop software and chatbots that use AI APIs, and I’m open to remote work.</p>
+      <p class="hero-actions">
+        <a class="button" href="#projects">See my projects</a>
+        <a class="button button-quiet" href="assets/JayDelgado-FullStackDeveloper-Resume.pdf" download>Download resume</a>
+      </p>
+      <div id="hero-deck" class="hero-deck">
+        <button id="deck-prev" class="deck-side deck-prev" type="button" aria-label="Previous project"><img src="projects/smartidmaker/web/designer.webp" alt=""></button>
+        <button id="deck-next" class="deck-side deck-next" type="button" aria-label="Next project"><img src="projects/ualcprpva/web/superadmin-dashboard.webp" alt=""></button>
+        <a id="hero-screen" class="hero-screen" href="#pixelforge-ai"><img id="hero-screen-img" src="projects/pixelforge-ai/web/studio-workspace.webp" width="1200" height="717" alt="PixelForge AI, Studio workspace. Go to this project."></a>
       </div>
-      <aside class="hero-ledger reveal" aria-label="Portfolio summary">
-        <div><span class="ledger-label">Focus</span><strong>Web &amp; Desktop</strong></div>
-        <div><span class="ledger-label">Selected projects</span><strong>07</strong></div>
-        <div><span class="ledger-label">Current status</span><strong>Open to work</strong></div>
-      </aside>
-      <p class="hero-serial mono">JD / PORTFOLIO / 01</p>
+      <div id="hero-switch" class="hero-switch" role="group" aria-label="Choose a project to show"></div>
     </section>
 
-    <section id="about" class="section section-light">
-      <div class="section-kicker mono">01 / About</div>
-      <article class="profile-card reveal" aria-label="Jay Delgado profile">
-        <div class="profile-photo">
-            <img src="pictorial.jpeg" alt="Jay Delgado, Full-Stack Web and Desktop Developer">
-            <span class="profile-status mono"><i aria-hidden="true"></i> Open to remote work</span>
-        </div>
-        <div class="profile-content">
-          <div class="profile-heading">
-            <div>
-              <p class="mono">PROFILE / 2026</p>
-              <h2>Jay A. Delgado</h2>
-              <span>Full-Stack Web &amp; Desktop Developer · Creator of PixelForge AI</span>
-            </div>
-            <p class="profile-location mono">Union, Libertad<br>Antique, PH</p>
-          </div>
-          <p class="profile-summary">I build practical web applications, role-based management systems, and local-first desktop tools that are clear for people to use and dependable for teams to run.</p>
-          <div class="profile-actions">
-            <a class="profile-primary" href="assets/Jay_Delgado_Resume.pdf" download>Download resume <b aria-hidden="true">↓</b></a>
-            <a class="profile-link mono" href="https://github.com/Suturobery" target="_blank" rel="noopener noreferrer">GitHub <b aria-hidden="true">↗</b></a>
-            <a class="profile-link mono" href="https://www.linkedin.com/in/jay-delgado-813236402" target="_blank" rel="noopener noreferrer">LinkedIn <b aria-hidden="true">↗</b></a>
-            <a class="profile-link mono" href="https://discord.gg/2f5MvmAqF" target="_blank" rel="noopener noreferrer">Discord <b aria-hidden="true">↗</b></a>
-          </div>
-          <div class="profile-tabs" role="tablist" aria-label="Profile details">
-            <button id="profile-overview-tab" type="button" role="tab" aria-selected="true" aria-controls="profile-overview" data-profile-tab="overview">Overview</button>
-            <button id="profile-tech-tab" type="button" role="tab" aria-selected="false" aria-controls="profile-tech" data-profile-tab="tech">Tech stack</button>
-            <button id="profile-experience-tab" type="button" role="tab" aria-selected="false" aria-controls="profile-experience" data-profile-tab="experience">Experience</button>
-          </div>
-          <div class="profile-panels">
-            <section id="profile-overview" class="profile-panel" role="tabpanel" aria-labelledby="profile-overview-tab" data-profile-panel="overview">
-              <p>Based in Antique, Philippines, I work across full-stack web and native desktop development — from database architecture and responsive interfaces to Electron packaging, local MCP tooling, and production deployment.</p>
-              <p>I am the creator of <strong>PixelForge AI</strong> (an open-source local-first pixel art, animation, tileset &amp; VFX studio) and have shipped management systems across hospitality, education, tourism, and offline desktop ID printing.</p>
-            </section>
-            <section id="profile-tech" class="profile-panel" role="tabpanel" aria-labelledby="profile-tech-tab" data-profile-panel="tech" hidden>
-              <p class="profile-panel-label mono">Core toolkit</p>
-              <div class="profile-tags"><span>PHP</span><span>Laravel</span><span>TypeScript</span><span>Next.js</span><span>React</span><span>Electron</span><span>Node.js</span><span>Bun</span><span>MySQL</span><span>SQLite</span><span>Prisma</span><span>Tailwind CSS</span><span>Alpine.js</span><span>Bootstrap</span><span>Figma</span><span>Pest</span><span>GitHub Actions</span><span>Cloudflare</span><span>Vercel</span></div>
-              <a class="profile-panel-link mono" href="#capabilities">View the full tech stack <b aria-hidden="true">↓</b></a>
-            </section>
-            <section id="profile-experience" class="profile-panel" role="tabpanel" aria-labelledby="profile-experience-tab" data-profile-panel="experience" hidden>
-              <div class="profile-experience-item"><span class="mono">2025 — Present</span><p><strong>Freelance Web &amp; Software Developer</strong>Build end-to-end web apps, role-based management systems, and local-first desktop tools including PixelForge AI.</p></div>
-              <div class="profile-experience-item"><span class="mono">Feb 2026 — May 2026</span><p><strong>Web Developer Intern (OJT), Trikee Inc.</strong>Supported LGU web application development for Kalibo, Aklan.</p></div>
-            </section>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section id="capabilities" class="section capabilities">
-      <div class="section-kicker mono">02 / Capabilities</div>
-      <div class="capabilities-heading reveal">
-        <h2>From database<br>to deployment.</h2>
-        <p>Comfortable across the parts that make a useful product work—not only the interface.</p>
-      </div>
-      <div class="capability-list">
-        <article class="capability reveal"><span class="mono">01</span><h3>Full-stack &amp; desktop</h3><p>PHP, Laravel, TypeScript, Next.js, React, Node.js, Bun, Electron, Alpine.js, Blade, Tailwind CSS, and Bootstrap.</p></article>
-        <article class="capability reveal"><span class="mono">02</span><h3>Data &amp; integrations</h3><p>MySQL, MariaDB, SQLite, Prisma, Eloquent ORM, REST APIs, Google OAuth, PayMongo, Pusher, and DomPDF reports.</p></article>
-        <article class="capability reveal"><span class="mono">03</span><h3>Shipping &amp; tooling</h3><p>Git, GitHub Actions, Pest testing, Cloudflare, Vercel, Hostinger, cross-platform Electron builds, and collaborative delivery.</p></article>
-      </div>
-      <div class="tech-stack-groups" aria-label="Full technology stack">
-        <section class="tech-group reveal" aria-labelledby="stack-core">
-          <div class="tech-group-heading"><p class="mono">A / BUILD</p><h3 id="stack-core">Languages &amp; frameworks</h3></div>
-          <div class="tech-marks">
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP logo"><span>PHP</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="Laravel logo"><span>Laravel</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript logo"><span>TypeScript</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript logo"><span>JavaScript ES6+</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="Next.js logo"><span>Next.js</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React logo"><span>React</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js logo"><span>Node.js</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bun/bun-original.svg" alt="Bun logo"><span>Bun</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5 logo"><span>HTML5</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3 logo"><span>CSS3</span></article>
-            <article class="tech-mark tech-mark--text"><b>API</b><span>RESTful APIs</span></article>
-          </div>
-        </section>
-
-        <section class="tech-group reveal" aria-labelledby="stack-interface">
-          <div class="tech-group-heading"><p class="mono">B / INTERFACE</p><h3 id="stack-interface">Desktop, front-end &amp; design</h3></div>
-          <div class="tech-marks">
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/electron/electron-original.svg" alt="Electron logo"><span>Electron</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS logo"><span>Tailwind CSS</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap logo"><span>Bootstrap</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/alpinejs/alpinejs-original.svg" alt="Alpine.js logo"><span>Alpine.js</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg" alt="Sass logo"><span>Sass</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="Laravel Blade logo"><span>Blade</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma logo"><span>Figma</span></article>
-          </div>
-        </section>
-
-        <section class="tech-group reveal" aria-labelledby="stack-data">
-          <div class="tech-group-heading"><p class="mono">C / DATA</p><h3 id="stack-data">Database &amp; data layer</h3></div>
-          <div class="tech-marks">
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL logo"><span>MySQL</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mariadb/mariadb-original.svg" alt="MariaDB logo"><span>MariaDB</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" alt="SQLite logo"><span>SQLite</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg" alt="Prisma logo"><span>Prisma</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="Laravel Eloquent logo"><span>Eloquent ORM</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="phpMyAdmin database logo"><span>phpMyAdmin</span></article>
-          </div>
-        </section>
-
-        <section class="tech-group reveal" aria-labelledby="stack-tools">
-          <div class="tech-group-heading"><p class="mono">D / SHIP</p><h3 id="stack-tools">Tools &amp; platforms</h3></div>
-          <div class="tech-marks">
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git logo"><span>Git</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub logo"><span>GitHub</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg" alt="GitHub Actions logo"><span>GitHub Actions</span></article>
-            <article class="tech-mark tech-mark--text"><b>PEST</b><span>Pest PHP</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="Visual Studio Code logo"><span>VS Code</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg" alt="Apache logo, used with XAMPP"><span>XAMPP</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/composer/composer-original.svg" alt="Composer logo"><span>Composer</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg" alt="Vite logo"><span>Vite</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg" alt="npm logo"><span>npm</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="Postman logo"><span>Postman</span></article>
-            <article class="tech-mark"><img src="https://cdn.simpleicons.org/hostinger" alt="Hostinger logo"><span>Hostinger</span></article>
-            <article class="tech-mark"><img src="https://cdn.simpleicons.org/cloudflare" alt="Cloudflare logo"><span>Cloudflare</span></article>
-            <article class="tech-mark"><img src="https://cdn.simpleicons.org/vercel" alt="Vercel logo"><span>Vercel</span></article>
-          </div>
-        </section>
-
-        <section class="tech-group reveal" aria-labelledby="stack-services">
-          <div class="tech-group-heading"><p class="mono">E / CONNECT</p><h3 id="stack-services">Integrations &amp; reports</h3></div>
-          <div class="tech-marks">
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google logo"><span>Google OAuth</span></article>
-            <article class="tech-mark tech-mark--text"><b>GET</b><span>Fetch API</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/axios/axios-plain.svg" alt="Axios logo"><span>Axios</span></article>
-            <article class="tech-mark tech-mark--text"><b>₱</b><span>PayMongo API</span></article>
-            <article class="tech-mark tech-mark--text"><b>↯</b><span>Pusher</span></article>
-            <article class="tech-mark"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chartjs/chartjs-original.svg" alt="Chart.js logo"><span>Chart.js</span></article>
-            <article class="tech-mark tech-mark--text"><b>MAP</b><span>Leaflet.js</span></article>
-            <article class="tech-mark tech-mark--text"><b>PDF</b><span>DomPDF</span></article>
-            <article class="tech-mark tech-mark--text"><b>DOC</b><span>PHPWord</span></article>
-          </div>
-        </section>
-
-        <section class="tech-group reveal" aria-labelledby="stack-security">
-          <div class="tech-group-heading"><p class="mono">F / SECURE</p><h3 id="stack-security">Security practices</h3></div>
-          <div class="tech-marks">
-            <article class="tech-mark tech-mark--text"><b>RBAC</b><span>Access control</span></article>
-            <article class="tech-mark tech-mark--text"><b>OTP</b><span>Email verification</span></article>
-            <article class="tech-mark tech-mark--text"><b>BCRYPT</b><span>Password hashing</span></article>
-            <article class="tech-mark tech-mark--text"><b>CSRF</b><span>Request protection</span></article>
-            <article class="tech-mark tech-mark--text"><b>FILE</b><span>Secure uploads</span></article>
-          </div>
-        </section>
-
-        <section class="tech-group reveal" aria-labelledby="stack-growth">
-          <div class="tech-group-heading"><p class="mono">G / GROW</p><h3 id="stack-growth">Discovery &amp; creative</h3></div>
-          <div class="tech-marks">
-            <article class="tech-mark tech-mark--text"><b>SEO</b><span>Search optimization</span></article>
-            <article class="tech-mark tech-mark--text"><b>VID</b><span>Video editing</span></article>
-            <article class="tech-mark tech-mark--text"><b>3D</b><span>3D creation</span></article>
-          </div>
-        </section>
-
-        <section class="tech-group reveal" aria-labelledby="stack-ai">
-          <div class="tech-group-heading"><p class="mono">H / ASSIST</p><h3 id="stack-ai">MCP &amp; AI-assisted workflows</h3></div>
-          <div class="tech-marks">
-            <article class="tech-mark tech-mark--text"><b>MCP</b><span>Model Context Protocol</span></article>
-            <article class="tech-mark"><img src="https://cdn.simpleicons.org/anthropic" alt="Anthropic logo"><span>Claude Code</span></article>
-            <article class="tech-mark tech-mark--text"><b>IDE</b><span>Cursor / Windsurf</span></article>
-            <article class="tech-mark tech-mark--text"><b>AI</b><span>Codex / Antigravity</span></article>
-          </div>
-        </section>
-      </div>
-    </section>
-
-    <section id="work" class="section section-light work-section">
-      <div class="section-kicker mono">03 / Selected work</div>
-      <div class="work-heading reveal">
-        <h2>Systems that<br>keep things moving.</h2>
-        <p>Click any screen to look closer.</p>
+    <section id="projects" class="section">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <p>Select any screen to see it full size.</p>
       </div>
       <div id="projects-grid" class="projects-grid"></div>
     </section>
 
-    <section id="repositories" class="section repositories-section">
-      <div class="section-kicker mono">04 / GitHub</div>
-      <div class="activity-heading reveal">
-        <div>
-          <p class="github-handle mono">github.com/Suturobery</p>
-          <h2>Contribution<br>activity.</h2>
+    <section id="try-it" class="section">
+      <div class="pixel tile">
+        <div class="pixel-intro">
+          <h2>Draw something</h2>
+          <p>A tiny pixel editor, inspired by <a href="#pixelforge-ai">PixelForge AI</a>, the studio I built. Paint over the slime or start fresh.</p>
         </div>
-        <div class="activity-controls">
-          <a class="github-profile-link" href="https://github.com/Suturobery" target="_blank" rel="noopener noreferrer">View GitHub profile <b aria-hidden="true">↗</b></a>
-          <div class="year-selector mono" role="tablist" aria-label="Contribution activity year">
-            <button type="button" role="tab" aria-selected="true" data-year="2026">2026</button>
-            <button type="button" role="tab" aria-selected="false" data-year="2025">2025</button>
-            <button type="button" role="tab" aria-selected="false" data-year="2024">2024</button>
+        <div class="pixel-board">
+          <canvas id="pixel-canvas" width="640" height="640" tabindex="0" role="application" aria-label="Pixel canvas, 16 by 16. Use the arrow keys to move and Space to draw." aria-describedby="pixel-status"></canvas>
+          <p id="pixel-status" class="visually-hidden" aria-live="polite"></p>
+        </div>
+        <div class="pixel-tools">
+          <div class="pill-group" role="group" aria-label="Tool">
+            <button type="button" data-pixel-tool="draw" aria-pressed="true">Draw</button>
+            <button type="button" data-pixel-tool="fill" aria-pressed="false">Fill</button>
+            <button type="button" data-pixel-tool="erase" aria-pressed="false">Erase</button>
+          </div>
+          <div id="pixel-palette" class="pixel-palette" role="group" aria-label="Color"></div>
+          <div class="pixel-actions">
+            <button id="pixel-mirror" type="button" aria-pressed="false">Mirror</button>
+            <button id="pixel-undo" type="button" disabled>Undo</button>
+            <button id="pixel-clear" type="button">Clear</button>
+            <button id="pixel-save" type="button">Save PNG</button>
+          </div>
+          <div class="pixel-previews" aria-hidden="true">
+            <canvas data-pixel-preview width="16" height="16"></canvas>
+            <canvas data-pixel-preview width="16" height="16"></canvas>
+            <canvas data-pixel-preview width="16" height="16"></canvas>
           </div>
         </div>
       </div>
-      <div class="contribution-shell reveal" role="img" aria-label="GitHub contribution graph for Suturobery">
-        <div class="contribution-months mono" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+    </section>
+
+    <section class="statement">
+      <p id="statement">I build software to be clear for people to use and dependable for teams to run.</p>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="section-head">
+        <h2>Skills</h2>
+        <p>From database to deployment, not only the interface.</p>
+      </div>
+      <ul class="icon-wall" aria-hidden="true">
+        <li><span><img src="assets/icons/php.svg" width="40" height="40" alt="" loading="lazy"></span>PHP</li>
+        <li><span><img src="assets/icons/laravel.svg" width="40" height="40" alt="" loading="lazy"></span>Laravel</li>
+        <li><span><img src="assets/icons/javascript.svg" width="40" height="40" alt="" loading="lazy"></span>JavaScript</li>
+        <li><span><img src="assets/icons/typescript.svg" width="40" height="40" alt="" loading="lazy"></span>TypeScript</li>
+        <li><span><img src="assets/icons/react.svg" width="40" height="40" alt="" loading="lazy"></span>React</li>
+        <li><span><img src="assets/icons/nextjs.svg" width="40" height="40" alt="" loading="lazy"></span>Next.js</li>
+        <li><span><img src="assets/icons/nodejs.svg" width="40" height="40" alt="" loading="lazy"></span>Node.js</li>
+        <li><span><img src="assets/icons/electron.svg" width="40" height="40" alt="" loading="lazy"></span>Electron</li>
+        <li><span><img src="assets/icons/tailwindcss.svg" width="40" height="40" alt="" loading="lazy"></span>Tailwind CSS</li>
+        <li><span><img src="assets/icons/mysql.svg" width="40" height="40" alt="" loading="lazy"></span>MySQL</li>
+        <li><span><img src="assets/icons/git.svg" width="40" height="40" alt="" loading="lazy"></span>Git</li>
+        <li><span><img src="assets/icons/figma.svg" width="40" height="40" alt="" loading="lazy"></span>Figma</li>
+      </ul>
+      <dl class="skill-list">
+        <div class="tile wide"><dt>AI</dt><dd>AI APIs, Model Context Protocol (MCP), Claude Code, OpenAI Codex, OpenCode, Cursor, Windsurf, Antigravity</dd></div>
+        <div class="tile wide"><dt>Languages and frameworks</dt><dd>PHP, Laravel, JavaScript, TypeScript, React, Next.js, Node.js, Bun, HTML5, CSS3, RESTful APIs</dd></div>
+        <div class="tile"><dt>Desktop, front end and design</dt><dd>Electron, Tailwind CSS, Bootstrap, Alpine.js, Sass, Blade, Figma</dd></div>
+        <div class="tile"><dt>Databases</dt><dd>MySQL, MariaDB, SQLite, Prisma, Eloquent ORM, phpMyAdmin</dd></div>
+        <div class="tile wide"><dt>Integrations and reports</dt><dd>Google OAuth, PayMongo API, Pusher, Fetch API, Axios, Chart.js, Leaflet.js, DomPDF, PHPWord</dd></div>
+        <div class="tile wide"><dt>Tools and platforms</dt><dd>Git, GitHub, GitHub Actions, Pest, VS Code, XAMPP, Composer, Vite, npm, Postman, Hostinger, Cloudflare, Vercel</dd></div>
+        <div class="tile"><dt>Security</dt><dd>Role-based access control, email OTP verification, bcrypt password hashing, CSRF protection, secure uploads</dd></div>
+        <div class="tile"><dt>Discovery and creative</dt><dd>SEO, video editing, 3D creation</dd></div>
+      </dl>
+    </section>
+
+    <section id="about" class="section about">
+      <div class="about-me tile">
+        <img src="pictorial.jpeg" width="960" height="1200" alt="Portrait of Jay Delgado" loading="lazy">
+        <div>
+          <h2>About me</h2>
+          <p>I work across full-stack web and native desktop development, from database architecture and responsive interfaces to Electron packaging, local MCP tooling and production deployment.</p>
+          <p>I created PixelForge AI, and I’ve shipped management systems for hospitality, education and tourism, plus offline desktop ID printing.</p>
+        </div>
+      </div>
+      <div class="experience tile">
+        <h2>Experience</h2>
+        <article>
+          <h3>Freelance Web &amp; Software Developer</h3>
+          <p class="project-meta">Self-employed, Jan 2025 to present</p>
+          <p>Build end-to-end web apps, role-based management systems and local-first desktop tools using PHP, Laravel, TypeScript, Next.js and Electron.</p>
+        </article>
+        <article>
+          <h3>Web Developer Intern (OJT)</h3>
+          <p class="project-meta">Trikee Inc., Feb to May 2026</p>
+          <p>Supported the front-end and back-end development of a web application for the Local Government Unit of Kalibo, Aklan.</p>
+        </article>
+        <article>
+          <h3>BS in Information Technology</h3>
+          <p class="project-meta">University of Antique, Libertad Campus, 2022 to 2026</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="github" class="section github">
+      <div class="section-head">
+        <h2>GitHub activity</h2>
+        <div class="year-selector" role="group" aria-label="Contribution year">
+          <button type="button" aria-pressed="true" data-year="2026">2026</button>
+          <button type="button" aria-pressed="false" data-year="2025">2025</button>
+          <button type="button" aria-pressed="false" data-year="2024">2024</button>
+        </div>
+      </div>
+      <div class="tile">
+      <div class="contribution-shell" role="img" aria-label="GitHub contribution graph for Suturobery">
+        <div class="contribution-months" aria-hidden="true"></div>
         <div class="contribution-body">
-          <div class="contribution-days mono" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div>
+          <div class="contribution-days" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div>
           <div id="contribution-grid" class="contribution-grid" aria-hidden="true"></div>
         </div>
-        <div class="contribution-footer mono"><span id="contribution-summary" aria-live="polite">611 contributions in 2026</span><span class="contribution-legend">Less <i></i><i></i><i></i><i></i><i></i> More</span></div>
+      </div>
+      <div class="contribution-footer">
+        <span id="contribution-summary" aria-live="polite"></span>
+        <a href="https://github.com/Suturobery" target="_blank" rel="noopener noreferrer">View my GitHub profile</a>
+        <span class="contribution-legend" aria-hidden="true">Less <i></i><i></i><i></i><i></i><i></i> More</span>
+      </div>
       </div>
     </section>
 
-    <section id="experience" class="section experience-section">
-      <div class="section-kicker mono">05 / Experience</div>
-      <div class="experience-heading reveal"><h2>A growing practice,<br>grounded in doing.</h2></div>
-      <div class="timeline">
-        <article class="timeline-item reveal"><p class="mono">Jan 2025 — Present</p><div><h3>Freelance Web &amp; Software Developer</h3><span>Self-employed</span><p>Build end-to-end web apps, role-based management systems, and local-first desktop tools (including PixelForge AI) using PHP, Laravel, TypeScript, Next.js, and Electron.</p></div></article>
-        <article class="timeline-item reveal"><p class="mono">Feb 2026 — May 2026</p><div><h3>Web Developer Intern (OJT)</h3><span>Trikee Inc.</span><p>Supported the front-end and back-end development of a web application for the Local Government Unit of Kalibo, Aklan.</p></div></article>
-        <article class="timeline-item reveal"><p class="mono">2022 — 2026</p><div><h3>BS in Information Technology</h3><span>University of Antique, Libertad Campus</span><p>Completed a practical IT education with a focus on creating functional software for real users.</p></div></article>
+    <section id="contact" class="contact">
+      <h2>Have a role or a project in mind?</h2>
+      <p>I’m open to remote full-stack developer roles and freelance projects.</p>
+      <p class="contact-email">
+        <a href="mailto:alvarezdelgado07@gmail.com">alvarezdelgado07@gmail.com</a>
+        <button id="copy-email" class="button" type="button" data-email="alvarezdelgado07@gmail.com" aria-live="polite">Copy email</button>
+      </p>
+      <div class="contact-tiles">
+        <div class="tile">
+          <h3>My time now</h3>
+          <p class="contact-time" id="local-time">UTC+8</p>
+          <p>Antique, Philippines<br><span id="time-difference"></span></p>
+        </div>
+        <div class="tile">
+          <h3>Resume</h3>
+          <p>My projects, experience and skills as a PDF.</p>
+          <p class="contact-links"><a href="assets/JayDelgado-FullStackDeveloper-Resume.pdf" download>Download resume</a></p>
+        </div>
+        <div class="tile">
+          <h3>Find me online</h3>
+          <p class="contact-links">
+            <a href="https://www.linkedin.com/in/jay-delgado-813236402" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/Suturobery" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://web.facebook.com/jay.delgado.1120" target="_blank" rel="noopener noreferrer">Facebook</a>
+          </p>
+        </div>
       </div>
-    </section>
-
-    <section id="contact" class="contact-section">
-      <p class="section-kicker mono reveal">06 / Contact</p>
-      <h2 class="reveal">Have a project<br>in mind?</h2>
-      <p class="contact-note reveal">I’m open to remote Full-Stack Web / Desktop Developer roles and freelance projects.</p>
-      <a class="email-link reveal" href="mailto:alvarezdelgado07@gmail.com">alvarezdelgado07@gmail.com <span aria-hidden="true">↗</span></a>
-      <div class="social-links mono reveal">
-        <a href="https://github.com/Suturobery" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/jay-delgado-813236402" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://discord.gg/2f5MvmAqF" target="_blank" rel="noopener noreferrer">Discord (PixelForge AI)</a>
-        <a href="https://web.facebook.com/jay.delgado.1120" target="_blank" rel="noopener noreferrer">Facebook</a>
-      </div>
+      <footer>© 2026 Jay Delgado</footer>
     </section>
   </main>
 
-  <footer class="site-footer mono"><span>© 2026 Jay Delgado</span></footer>
+  <dialog id="viewer" class="viewer" aria-label="Project screenshots">
+    <figure><img id="viewer-img" src="data:," alt=""></figure>
+    <div class="viewer-bar">
+      <p id="viewer-caption" aria-live="polite"></p>
+      <button id="viewer-prev" type="button">Previous</button>
+      <button id="viewer-next" type="button">Next</button>
+      <button id="viewer-close" type="button">Close</button>
+    </div>
+  </dialog>
 
-  <div id="lightbox" class="hidden hidden-lightbox lightbox" role="dialog" aria-modal="true" aria-label="Project screenshot viewer">
-    <button id="lightbox-close" type="button" aria-label="Close screenshot viewer">×</button>
-    <button id="lightbox-prev" type="button" aria-label="Previous screenshot">←</button>
-    <figure><img id="lightbox-img" src="" alt=""><figcaption id="lightbox-caption" class="mono"></figcaption></figure>
-    <button id="lightbox-next" type="button" aria-label="Next screenshot">→</button>
-  </div>
-
-  <script src="js/models/projects-data.js?v=20261202"></script>
-  <script src="js/views/projects-view.js?v=20261202"></script>
-  <script src="js/controllers/nav-controller.js"></script>
-  <script src="js/controllers/profile-tabs-controller.js"></script>
-  <script src="js/controllers/scroll-reveal-controller.js"></script>
-  <script src="js/controllers/gallery-controller.js"></script>
-  <script src="js/controllers/contribution-graph-controller.js?v=20261202c"></script>
+  <script src="js/models/projects-data.js?v=20261231e"></script>
+  <script src="js/views/projects-view.js?v=20261231e"></script>
+  <script src="js/controllers/nav-controller.js?v=20261231e"></script>
+  <script src="js/controllers/theme-controller.js?v=20261231e"></script>
+  <script src="js/controllers/showcase-controller.js?v=20261231e"></script>
+  <script src="js/controllers/pixel-editor-controller.js?v=20261231e"></script>
+  <script src="js/controllers/polish-controller.js?v=20261231e"></script>
+  <script src="js/controllers/motion-controller.js?v=20261231e"></script>
+  <script src="js/controllers/gallery-controller.js?v=20261231e"></script>
+  <script src="js/controllers/copy-email-controller.js?v=20261231e"></script>
+  <script src="js/controllers/contribution-graph-controller.js?v=20261231e"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@ const yearButtons = document.querySelectorAll('[data-year]');
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-let activeYear = document.querySelector('[data-year][aria-selected="true"]')?.dataset.year || '2026';
+let activeYear = document.querySelector('[data-year][aria-pressed="true"]')?.dataset.year || '2026';
 let contributionYears = {};
 let localYears = null;
 let liveYears = null;
@@ -295,7 +295,7 @@ async function refreshLiveFromGitHub() {
 yearButtons.forEach((button) => {
   button.addEventListener('click', () => {
     activeYear = button.dataset.year;
-    yearButtons.forEach((item) => item.setAttribute('aria-selected', String(item === button)));
+    yearButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
     if (contributionYears[activeYear]) {
       renderContributionYear(activeYear);
     } else {
