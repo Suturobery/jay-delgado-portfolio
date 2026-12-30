@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261231d">
+  <link rel="stylesheet" href="css/style.css?v=20261231e">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -52,9 +52,13 @@
       <p class="hero-intro">I’m Jay, an IT graduate and freelance developer in Antique, Philippines. I build web apps, desktop software and chatbots that use AI APIs, and I’m open to remote work.</p>
       <p class="hero-actions">
         <a class="button" href="#projects">See my projects</a>
-        <a class="button button-quiet" href="assets/Jay_Delgado_Resume.pdf" download>Download resume</a>
+        <a class="button button-quiet" href="assets/JayDelgado-FullStackDeveloper-Resume.pdf" download>Download resume</a>
       </p>
-      <a id="hero-screen" class="hero-screen" href="#pixelforge-ai"><img id="hero-screen-img" src="projects/pixelforge-ai/web/studio-workspace.webp" width="1200" height="717" alt="PixelForge AI, Studio workspace. Go to this project."></a>
+      <div id="hero-deck" class="hero-deck">
+        <button id="deck-prev" class="deck-side deck-prev" type="button" aria-label="Previous project"><img src="projects/smartidmaker/web/designer.webp" alt=""></button>
+        <button id="deck-next" class="deck-side deck-next" type="button" aria-label="Next project"><img src="projects/ualcprpva/web/superadmin-dashboard.webp" alt=""></button>
+        <a id="hero-screen" class="hero-screen" href="#pixelforge-ai"><img id="hero-screen-img" src="projects/pixelforge-ai/web/studio-workspace.webp" width="1200" height="717" alt="PixelForge AI, Studio workspace. Go to this project."></a>
+      </div>
       <div id="hero-switch" class="hero-switch" role="group" aria-label="Choose a project to show"></div>
     </section>
 
@@ -98,11 +102,29 @@
       </div>
     </section>
 
+    <section class="statement">
+      <p id="statement">I build software to be clear for people to use and dependable for teams to run.</p>
+    </section>
+
     <section id="skills" class="section">
       <div class="section-head">
         <h2>Skills</h2>
         <p>From database to deployment, not only the interface.</p>
       </div>
+      <ul class="icon-wall" aria-hidden="true">
+        <li><span><img src="assets/icons/php.svg" width="40" height="40" alt="" loading="lazy"></span>PHP</li>
+        <li><span><img src="assets/icons/laravel.svg" width="40" height="40" alt="" loading="lazy"></span>Laravel</li>
+        <li><span><img src="assets/icons/javascript.svg" width="40" height="40" alt="" loading="lazy"></span>JavaScript</li>
+        <li><span><img src="assets/icons/typescript.svg" width="40" height="40" alt="" loading="lazy"></span>TypeScript</li>
+        <li><span><img src="assets/icons/react.svg" width="40" height="40" alt="" loading="lazy"></span>React</li>
+        <li><span><img src="assets/icons/nextjs.svg" width="40" height="40" alt="" loading="lazy"></span>Next.js</li>
+        <li><span><img src="assets/icons/nodejs.svg" width="40" height="40" alt="" loading="lazy"></span>Node.js</li>
+        <li><span><img src="assets/icons/electron.svg" width="40" height="40" alt="" loading="lazy"></span>Electron</li>
+        <li><span><img src="assets/icons/tailwindcss.svg" width="40" height="40" alt="" loading="lazy"></span>Tailwind CSS</li>
+        <li><span><img src="assets/icons/mysql.svg" width="40" height="40" alt="" loading="lazy"></span>MySQL</li>
+        <li><span><img src="assets/icons/git.svg" width="40" height="40" alt="" loading="lazy"></span>Git</li>
+        <li><span><img src="assets/icons/figma.svg" width="40" height="40" alt="" loading="lazy"></span>Figma</li>
+      </ul>
       <dl class="skill-list">
         <div class="tile wide"><dt>AI</dt><dd>AI APIs, Model Context Protocol (MCP), Claude Code, OpenAI Codex, OpenCode, Cursor, Windsurf, Antigravity</dd></div>
         <div class="tile wide"><dt>Languages and frameworks</dt><dd>PHP, Laravel, JavaScript, TypeScript, React, Next.js, Node.js, Bun, HTML5, CSS3, RESTful APIs</dd></div>
@@ -121,7 +143,7 @@
         <div>
           <h2>About me</h2>
           <p>I work across full-stack web and native desktop development, from database architecture and responsive interfaces to Electron packaging, local MCP tooling and production deployment.</p>
-          <p>I created PixelForge AI, and I’ve shipped management systems for hospitality, education and tourism, plus offline desktop ID printing. I build software to be clear for people to use and dependable for teams to run.</p>
+          <p>I created PixelForge AI, and I’ve shipped management systems for hospitality, education and tourism, plus offline desktop ID printing.</p>
         </div>
       </div>
       <div class="experience tile">
@@ -184,7 +206,7 @@
         <div class="tile">
           <h3>Resume</h3>
           <p>My projects, experience and skills as a PDF.</p>
-          <p class="contact-links"><a href="assets/Jay_Delgado_Resume.pdf" download>Download resume</a></p>
+          <p class="contact-links"><a href="assets/JayDelgado-FullStackDeveloper-Resume.pdf" download>Download resume</a></p>
         </div>
         <div class="tile">
           <h3>Find me online</h3>
@@ -209,16 +231,16 @@
     </div>
   </dialog>
 
-  <script src="js/models/projects-data.js?v=20261231d"></script>
-  <script src="js/views/projects-view.js?v=20261231d"></script>
-  <script src="js/controllers/nav-controller.js?v=20261231d"></script>
-  <script src="js/controllers/theme-controller.js?v=20261231d"></script>
-  <script src="js/controllers/showcase-controller.js?v=20261231d"></script>
-  <script src="js/controllers/pixel-editor-controller.js?v=20261231d"></script>
-  <script src="js/controllers/polish-controller.js?v=20261231d"></script>
-  <script src="js/controllers/motion-controller.js?v=20261231d"></script>
-  <script src="js/controllers/gallery-controller.js?v=20261231d"></script>
-  <script src="js/controllers/copy-email-controller.js?v=20261231d"></script>
-  <script src="js/controllers/contribution-graph-controller.js?v=20261231d"></script>
+  <script src="js/models/projects-data.js?v=20261231e"></script>
+  <script src="js/views/projects-view.js?v=20261231e"></script>
+  <script src="js/controllers/nav-controller.js?v=20261231e"></script>
+  <script src="js/controllers/theme-controller.js?v=20261231e"></script>
+  <script src="js/controllers/showcase-controller.js?v=20261231e"></script>
+  <script src="js/controllers/pixel-editor-controller.js?v=20261231e"></script>
+  <script src="js/controllers/polish-controller.js?v=20261231e"></script>
+  <script src="js/controllers/motion-controller.js?v=20261231e"></script>
+  <script src="js/controllers/gallery-controller.js?v=20261231e"></script>
+  <script src="js/controllers/copy-email-controller.js?v=20261231e"></script>
+  <script src="js/controllers/contribution-graph-controller.js?v=20261231e"></script>
 </body>
 </html>
