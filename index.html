@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261231b">
+  <link rel="stylesheet" href="css/style.css?v=20261231c">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -56,6 +56,38 @@
         <p>Select any screen to see it full size.</p>
       </div>
       <div id="projects-grid" class="projects-grid"></div>
+    </section>
+
+    <section id="try-it" class="section">
+      <div class="pixel tile">
+        <div class="pixel-intro">
+          <h2>Draw something</h2>
+          <p>A tiny pixel editor, inspired by <a href="#pixelforge-ai">PixelForge AI</a>, the studio I built. Paint over the slime or start fresh.</p>
+        </div>
+        <div class="pixel-board">
+          <canvas id="pixel-canvas" width="640" height="640" tabindex="0" role="application" aria-label="Pixel canvas, 16 by 16. Use the arrow keys to move and Space to draw." aria-describedby="pixel-status"></canvas>
+          <p id="pixel-status" class="visually-hidden" aria-live="polite"></p>
+        </div>
+        <div class="pixel-tools">
+          <div class="pill-group" role="group" aria-label="Tool">
+            <button type="button" data-pixel-tool="draw" aria-pressed="true">Draw</button>
+            <button type="button" data-pixel-tool="fill" aria-pressed="false">Fill</button>
+            <button type="button" data-pixel-tool="erase" aria-pressed="false">Erase</button>
+          </div>
+          <div id="pixel-palette" class="pixel-palette" role="group" aria-label="Color"></div>
+          <div class="pixel-actions">
+            <button id="pixel-mirror" type="button" aria-pressed="false">Mirror</button>
+            <button id="pixel-undo" type="button" disabled>Undo</button>
+            <button id="pixel-clear" type="button">Clear</button>
+            <button id="pixel-save" type="button">Save PNG</button>
+          </div>
+          <div class="pixel-previews" aria-hidden="true">
+            <canvas data-pixel-preview width="16" height="16"></canvas>
+            <canvas data-pixel-preview width="16" height="16"></canvas>
+            <canvas data-pixel-preview width="16" height="16"></canvas>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="skills" class="section">
@@ -154,14 +186,15 @@
     </div>
   </dialog>
 
-  <script src="js/models/projects-data.js?v=20261231b"></script>
-  <script src="js/views/projects-view.js?v=20261231b"></script>
-  <script src="js/controllers/nav-controller.js?v=20261231b"></script>
-  <script src="js/controllers/theme-controller.js?v=20261231b"></script>
-  <script src="js/controllers/showcase-controller.js?v=20261231b"></script>
-  <script src="js/controllers/motion-controller.js?v=20261231b"></script>
-  <script src="js/controllers/gallery-controller.js?v=20261231b"></script>
-  <script src="js/controllers/copy-email-controller.js?v=20261231b"></script>
-  <script src="js/controllers/contribution-graph-controller.js?v=20261231b"></script>
+  <script src="js/models/projects-data.js?v=20261231c"></script>
+  <script src="js/views/projects-view.js?v=20261231c"></script>
+  <script src="js/controllers/nav-controller.js?v=20261231c"></script>
+  <script src="js/controllers/theme-controller.js?v=20261231c"></script>
+  <script src="js/controllers/showcase-controller.js?v=20261231c"></script>
+  <script src="js/controllers/pixel-editor-controller.js?v=20261231c"></script>
+  <script src="js/controllers/motion-controller.js?v=20261231c"></script>
+  <script src="js/controllers/gallery-controller.js?v=20261231c"></script>
+  <script src="js/controllers/copy-email-controller.js?v=20261231c"></script>
+  <script src="js/controllers/contribution-graph-controller.js?v=20261231c"></script>
 </body>
 </html>
