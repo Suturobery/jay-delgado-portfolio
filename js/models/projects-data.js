@@ -1,19 +1,18 @@
 // MODEL: project portfolio data, the single source of truth for the Projects section
-// and the project shelf in the hero (both rendered by js/views/projects-view.js).
+// and the project switcher in the hero (both rendered by js/views/projects-view.js).
 //
 // Screenshots live in /projects/<slug>/. Each PNG also has a lighter copy at
 // /projects/<slug>/web/<name>.webp, used on the page; the PNG opens in the viewer.
 //
 // featured: true  -> large row with every screen as a thumbnail
 // featured: false -> smaller card
-// color / ink     -> the product's own colour, and the text colour that reads on it
+// color           -> the product's own colour, used as a soft tint behind its screens
 
 const projectsData = [
   {
     slug: 'pixelforge-ai',
     featured: true,
     color: '#1db596',
-    ink: '#0c2420',
     kind: 'Open-source desktop app',
     title: 'PixelForge AI',
     shortTitle: 'PixelForge AI',
@@ -41,7 +40,6 @@ const projectsData = [
     slug: 'ualcprpva',
     featured: true,
     color: '#8e1824',
-    ink: '#ffffff',
     kind: 'Academic project',
     title: 'UALC Pre-Registration System',
     shortTitle: 'UALC Pre-Registration',
@@ -65,7 +63,6 @@ const projectsData = [
     slug: 'cafehugo',
     featured: true,
     color: '#e4745a',
-    ink: '#2a130c',
     kind: 'Team project',
     title: 'Café Hugo Operations System',
     shortTitle: 'Café Hugo',
@@ -89,7 +86,6 @@ const projectsData = [
     slug: 'touristrack',
     featured: true,
     color: '#0d4b3a',
-    ink: '#ffffff',
     kind: 'Travel and tourism',
     title: 'Tourist Track System',
     shortTitle: 'Tourist Track',
@@ -114,7 +110,6 @@ const projectsData = [
   {
     slug: 'hydrohubconnect',
     color: '#245adc',
-    ink: '#ffffff',
     kind: 'Business operations',
     title: 'Hydro Hub Water Refilling Station',
     shortTitle: 'Hydro Hub',
@@ -140,7 +135,6 @@ const projectsData = [
   {
     slug: 'pagdumarahostel',
     color: '#c40d12',
-    ink: '#ffffff',
     kind: 'Hospitality',
     title: 'Pagdumara Hostel Management System',
     shortTitle: 'Pagdumara Hostel',
@@ -157,7 +151,6 @@ const projectsData = [
   {
     slug: 'smartidmaker',
     color: '#343a9f',
-    ink: '#ffffff',
     kind: 'Windows desktop app',
     title: 'Smart ID Maker',
     shortTitle: 'Smart ID Maker',

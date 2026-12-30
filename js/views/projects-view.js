@@ -1,32 +1,28 @@
-// VIEW: renders the hero project shelf and the Projects section from projectsData.
+// VIEW: renders the hero project switcher and the Projects section from projectsData.
 // Any element with .gallery-thumb opens the viewer (js/controllers/gallery-controller.js).
 
 const webImage = (project, image) => `projects/${project.slug}/web/${image.file.replace('.png', '.webp')}`;
 
-function renderShelfTile(project) {
-  return `
-    <a class="shelf-tile" href="#${project.slug}" style="--tile:${project.color};--tile-ink:${project.ink}">
-      <span class="shelf-shot"><img src="${webImage(project, project.images[0])}" alt=""></span>
-      <span class="shelf-name">${project.shortTitle}</span>
-    </a>`;
+function renderSwitch(project, i) {
+  return `<button type="button" data-switch="${project.slug}" aria-pressed="${i === 0}">${project.shortTitle}</button>`;
 }
 
 function renderLinks(project) {
   const links = [
-    [project.liveUrl, 'Live site'],
-    [project.repoUrl, 'GitHub'],
+    [project.liveUrl, 'Visit live site'],
     [project.downloadUrl, 'Download'],
+    [project.repoUrl, 'View on GitHub'],
   ].filter(([url]) => url);
   if (!links.length) return '';
   return `<p class="project-links">${links.map(([url, label]) =>
     `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${project.title}: ${label} (opens in a new tab)">${label}</a>`).join('')}</p>`;
 }
 
-function renderShot(project, extra = '') {
+function renderShot(project) {
   return `
     <button class="project-shot gallery-thumb" type="button" data-project="${project.slug}" data-index="0" aria-label="View ${project.title} screenshots">
       <img src="${webImage(project, project.images[0])}" alt="${project.title}, ${project.images[0].label}" loading="lazy">
-    </button>${extra}`;
+    </button>`;
 }
 
 function renderThumbs(project) {
@@ -36,30 +32,21 @@ function renderThumbs(project) {
     </button>`).join('')}</div>`;
 }
 
-function renderFeatured(project) {
+function renderTile(project) {
+  const points = project.highlights
+    ? `<ul class="project-points">${project.highlights.map((item) => `<li>${item}</li>`).join('')}</ul>`
+    : '';
   return `
-    <article class="featured" id="${project.slug}">
-      <div class="project-stage" style="--tile:${project.color}">${renderShot(project, renderThumbs(project))}</div>
+    <article class="tile project ${project.featured ? 'project-large' : 'project-small'}" id="${project.slug}" style="--tint:${project.color}">
       <div class="project-text">
         <h3>${project.title}</h3>
         <p class="project-meta">${project.kind}, ${project.period}</p>
         <p>${project.description}</p>
-        <ul class="project-points">${project.highlights.map((item) => `<li>${item}</li>`).join('')}</ul>
+        ${points}
         <p class="project-stack">${project.stack.join(', ')}</p>
         ${renderLinks(project)}
       </div>
-    </article>`;
-}
-
-function renderCard(project) {
-  return `
-    <article class="project-card" id="${project.slug}">
-      <div class="project-stage" style="--tile:${project.color}">${renderShot(project)}</div>
-      <h3>${project.title}</h3>
-      <p class="project-meta">${project.kind}, ${project.period}</p>
-      <p>${project.description}</p>
-      <p class="project-stack">${project.stack.join(', ')}</p>
-      ${renderLinks(project)}
+      <div class="project-stage">${renderShot(project)}${project.featured ? renderThumbs(project) : ''}</div>
     </article>`;
 }
 
@@ -68,6 +55,5 @@ function renderInto(id, html) {
   if (container) container.innerHTML = html;
 }
 
-renderInto('project-shelf', projectsData.map(renderShelfTile).join(''));
-renderInto('featured-projects', projectsData.filter((p) => p.featured).map(renderFeatured).join(''));
-renderInto('more-projects', projectsData.filter((p) => !p.featured).map(renderCard).join(''));
+renderInto('hero-switch', projectsData.map(renderSwitch).join(''));
+renderInto('projects-grid', projectsData.map(renderTile).join(''));
