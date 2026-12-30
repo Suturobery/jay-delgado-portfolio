@@ -13,11 +13,19 @@
       if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
     } catch { /* follow the device setting */ }
   </script>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://suturobery.github.io/jay-delgado-portfolio/">
+  <meta property="og:title" content="Jay Delgado, Full-Stack Developer with AI Integration">
+  <meta property="og:description" content="Web apps, desktop software and chatbots that use AI APIs. Creator of PixelForge AI. Open to remote work.">
+  <meta property="og:image" content="https://suturobery.github.io/jay-delgado-portfolio/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261231c">
+  <link rel="stylesheet" href="css/style.css?v=20261231d">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -167,11 +175,26 @@
         <a href="mailto:alvarezdelgado07@gmail.com">alvarezdelgado07@gmail.com</a>
         <button id="copy-email" class="button" type="button" data-email="alvarezdelgado07@gmail.com" aria-live="polite">Copy email</button>
       </p>
-      <p class="contact-links">
-        <a href="https://www.linkedin.com/in/jay-delgado-813236402" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/Suturobery" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://web.facebook.com/jay.delgado.1120" target="_blank" rel="noopener noreferrer">Facebook</a>
-      </p>
+      <div class="contact-tiles">
+        <div class="tile">
+          <h3>My time now</h3>
+          <p class="contact-time" id="local-time">UTC+8</p>
+          <p>Antique, Philippines<br><span id="time-difference"></span></p>
+        </div>
+        <div class="tile">
+          <h3>Resume</h3>
+          <p>My projects, experience and skills as a PDF.</p>
+          <p class="contact-links"><a href="assets/Jay_Delgado_Resume.pdf" download>Download resume</a></p>
+        </div>
+        <div class="tile">
+          <h3>Find me online</h3>
+          <p class="contact-links">
+            <a href="https://www.linkedin.com/in/jay-delgado-813236402" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/Suturobery" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://web.facebook.com/jay.delgado.1120" target="_blank" rel="noopener noreferrer">Facebook</a>
+          </p>
+        </div>
+      </div>
       <footer>© 2026 Jay Delgado</footer>
     </section>
   </main>
@@ -186,15 +209,16 @@
     </div>
   </dialog>
 
-  <script src="js/models/projects-data.js?v=20261231c"></script>
-  <script src="js/views/projects-view.js?v=20261231c"></script>
-  <script src="js/controllers/nav-controller.js?v=20261231c"></script>
-  <script src="js/controllers/theme-controller.js?v=20261231c"></script>
-  <script src="js/controllers/showcase-controller.js?v=20261231c"></script>
-  <script src="js/controllers/pixel-editor-controller.js?v=20261231c"></script>
-  <script src="js/controllers/motion-controller.js?v=20261231c"></script>
-  <script src="js/controllers/gallery-controller.js?v=20261231c"></script>
-  <script src="js/controllers/copy-email-controller.js?v=20261231c"></script>
-  <script src="js/controllers/contribution-graph-controller.js?v=20261231c"></script>
+  <script src="js/models/projects-data.js?v=20261231d"></script>
+  <script src="js/views/projects-view.js?v=20261231d"></script>
+  <script src="js/controllers/nav-controller.js?v=20261231d"></script>
+  <script src="js/controllers/theme-controller.js?v=20261231d"></script>
+  <script src="js/controllers/showcase-controller.js?v=20261231d"></script>
+  <script src="js/controllers/pixel-editor-controller.js?v=20261231d"></script>
+  <script src="js/controllers/polish-controller.js?v=20261231d"></script>
+  <script src="js/controllers/motion-controller.js?v=20261231d"></script>
+  <script src="js/controllers/gallery-controller.js?v=20261231d"></script>
+  <script src="js/controllers/copy-email-controller.js?v=20261231d"></script>
+  <script src="js/controllers/contribution-graph-controller.js?v=20261231d"></script>
 </body>
 </html>

@@ -9,6 +9,7 @@
   buttons.forEach((button) => button.addEventListener('click', () => {
     const project = projectsData.find((item) => item.slug === button.dataset.switch);
     buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    link.style.setProperty('--glow', project.color); // the light around the screen
     link.href = `#${project.slug}`;
     image.src = webImage(project, project.images[0]);
     image.classList.remove('is-swapping');
