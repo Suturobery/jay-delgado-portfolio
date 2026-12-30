@@ -1,5 +1,5 @@
 const menuBtn = document.getElementById('menu-btn');
-const mobileMenu = document.getElementById('mobile-menu');
+const mobileMenu = document.getElementById('site-nav');
 
 menuBtn?.addEventListener('click', () => {
   const isOpen = mobileMenu.classList.toggle('is-open');

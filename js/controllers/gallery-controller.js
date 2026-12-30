@@ -1,65 +1,57 @@
-// CONTROLLER: lightbox behavior for project screenshots. Lets visitors click any
-// thumbnail rendered by js/views/projects-view.js to see the full-size screenshot,
-// with next/prev navigation through that project's image set and keyboard/backdrop
-// dismissal. Depends on projectsData (js/models/projects-data.js).
+// CONTROLLER: screenshot viewer. Any .gallery-thumb rendered by js/views/projects-view.js
+// opens the full-size screenshot in a native <dialog>, which keeps focus inside, closes on
+// Escape and returns focus to the thumbnail. Arrow keys, buttons and swipes change screens.
+// Depends on projectsData (js/models/projects-data.js).
 
 (function galleryController() {
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
-  const lightboxCaption = document.getElementById('lightbox-caption');
-  const closeBtn = document.getElementById('lightbox-close');
-  const prevBtn = document.getElementById('lightbox-prev');
-  const nextBtn = document.getElementById('lightbox-next');
-  if (!lightbox || !lightboxImg) return;
+  const viewer = document.getElementById('viewer');
+  if (!viewer) return;
+  const image = document.getElementById('viewer-img');
+  const caption = document.getElementById('viewer-caption');
 
-  let currentProject = null;
-  let currentIndex = 0;
+  let project = null;
+  let index = 0;
+  let touchX = null;
 
-  function findProject(slug) {
-    return projectsData.find(p => p.slug === slug);
+  function show(nextIndex) {
+    const total = project.images.length;
+    index = (nextIndex + total) % total;
+    const shot = project.images[index];
+    image.src = `projects/${project.slug}/${shot.file}`;
+    image.alt = `${project.title}, ${shot.label}`;
+    caption.textContent = `${shot.label} (${index + 1} of ${total})`;
   }
 
-  function show(slug, index) {
-    const project = findProject(slug);
+  document.addEventListener('click', (event) => {
+    const thumb = event.target.closest('.gallery-thumb');
+    if (!thumb) return;
+    project = projectsData.find((item) => item.slug === thumb.dataset.project);
     if (!project) return;
-    currentProject = project;
-    currentIndex = (index + project.images.length) % project.images.length;
-    const img = project.images[currentIndex];
-    lightboxImg.src = `projects/${project.slug}/${img.file}`;
-    lightboxImg.alt = `${project.title} - ${img.label}`;
-    lightboxCaption.textContent = `${project.title} - ${img.label} (${currentIndex + 1}/${project.images.length})`;
-    lightbox.classList.remove('hidden-lightbox');
-    lightbox.classList.remove('hidden');
-  }
-
-  function hide() {
-    lightbox.classList.add('hidden-lightbox');
-    setTimeout(() => lightbox.classList.add('hidden'), 200);
-  }
-
-  function step(delta) {
-    if (!currentProject) return;
-    show(currentProject.slug, currentIndex + delta);
-  }
-
-  // Event delegation: thumbnails are rendered dynamically, so listen on the document.
-  document.addEventListener('click', (e) => {
-    const thumb = e.target.closest('.gallery-thumb');
-    if (thumb) {
-      show(thumb.dataset.project, Number(thumb.dataset.index));
-      return;
-    }
-    if (e.target === lightbox) hide();
+    show(Number(thumb.dataset.index));
+    viewer.showModal();
   });
 
-  closeBtn?.addEventListener('click', hide);
-  prevBtn?.addEventListener('click', () => step(-1));
-  nextBtn?.addEventListener('click', () => step(1));
+  document.getElementById('viewer-close').addEventListener('click', () => viewer.close());
+  document.getElementById('viewer-prev').addEventListener('click', () => show(index - 1));
+  document.getElementById('viewer-next').addEventListener('click', () => show(index + 1));
 
-  window.addEventListener('keydown', (e) => {
-    if (lightbox.classList.contains('hidden')) return;
-    if (e.key === 'Escape') hide();
-    if (e.key === 'ArrowLeft') step(-1);
-    if (e.key === 'ArrowRight') step(1);
+  viewer.addEventListener('click', (event) => {
+    if (event.target === viewer) viewer.close();
   });
-})();
+
+  viewer.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') show(index - 1);
+    if (event.key === 'ArrowRight') show(index + 1);
+  });
+
+  viewer.addEventListener('touchstart', (event) => {
+    touchX = event.touches.length === 1 ? event.touches[0].clientX : null;
+  }, { passive: true });
+
+  viewer.addEventListener('touchend', (event) => {
+    if (touchX === null) return;
+    const moved = event.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(moved) > 50) show(index + (moved < 0 ? 1 : -1));
+  }, { passive: true });
+}());
