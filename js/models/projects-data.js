@@ -114,7 +114,7 @@ const projectsData = [
     title: 'Hydro Hub Water Refilling Station',
     shortTitle: 'Hydro Hub',
     period: 'Oct to Dec 2025',
-    description: 'Multi-role delivery management with real-time GPS tracking and PayMongo payments. Covers branches, inventory and containers, with PDF/Word reports.',
+    description: 'Multi-role delivery management with real-time GPS tracking and PayMongo payments (test mode). Covers branches, inventory and containers, with PDF/Word reports.',
     stack: ['PHP', 'MySQL', 'Bootstrap', 'Leaflet.js', 'PayMongo API'],
     images: [
       { file: 'home-page0.png', label: 'Homepage' },
