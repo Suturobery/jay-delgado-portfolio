@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261231e">
+  <link rel="stylesheet" href="css/style.css?v=20261231g">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -36,13 +36,17 @@
       <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
     </button>
-    <button id="menu-btn" class="menu-button" type="button" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button id="menu-btn" class="menu-button" type="button" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false"><span></span><span></span></button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#about">About</a>
       <a href="#github">GitHub</a>
       <a href="#contact">Contact</a>
+      <p class="menu-extra">
+        <a class="button" href="assets/JayDelgado-FullStackDeveloper-Resume.pdf" download>Download resume</a>
+        <a class="menu-email" href="mailto:alvarezdelgado07@gmail.com">alvarezdelgado07@gmail.com</a>
+      </p>
     </nav>
   </header>
 
@@ -59,7 +63,7 @@
         <button id="deck-next" class="deck-side deck-next" type="button" aria-label="Next project"><img src="projects/ualcprpva/web/superadmin-dashboard.webp" alt=""></button>
         <a id="hero-screen" class="hero-screen" href="#pixelforge-ai"><img id="hero-screen-img" src="projects/pixelforge-ai/web/studio-workspace.webp" width="1200" height="717" alt="PixelForge AI, Studio workspace. Go to this project."></a>
       </div>
-      <div id="hero-switch" class="hero-switch" role="group" aria-label="Choose a project to show"></div>
+      <div class="hero-switch"><div id="hero-switch" class="hero-pills" role="group" aria-label="Choose a project to show"></div></div>
     </section>
 
     <section id="projects" class="section">
@@ -231,16 +235,16 @@
     </div>
   </dialog>
 
-  <script src="js/models/projects-data.js?v=20261231e"></script>
-  <script src="js/views/projects-view.js?v=20261231e"></script>
-  <script src="js/controllers/nav-controller.js?v=20261231e"></script>
-  <script src="js/controllers/theme-controller.js?v=20261231e"></script>
-  <script src="js/controllers/showcase-controller.js?v=20261231e"></script>
-  <script src="js/controllers/pixel-editor-controller.js?v=20261231e"></script>
-  <script src="js/controllers/polish-controller.js?v=20261231e"></script>
-  <script src="js/controllers/motion-controller.js?v=20261231e"></script>
-  <script src="js/controllers/gallery-controller.js?v=20261231e"></script>
-  <script src="js/controllers/copy-email-controller.js?v=20261231e"></script>
-  <script src="js/controllers/contribution-graph-controller.js?v=20261231e"></script>
+  <script src="js/models/projects-data.js?v=20261231g"></script>
+  <script src="js/views/projects-view.js?v=20261231g"></script>
+  <script src="js/controllers/nav-controller.js?v=20261231g"></script>
+  <script src="js/controllers/theme-controller.js?v=20261231g"></script>
+  <script src="js/controllers/showcase-controller.js?v=20261231g"></script>
+  <script src="js/controllers/pixel-editor-controller.js?v=20261231g"></script>
+  <script src="js/controllers/polish-controller.js?v=20261231g"></script>
+  <script src="js/controllers/motion-controller.js?v=20261231g"></script>
+  <script src="js/controllers/gallery-controller.js?v=20261231g"></script>
+  <script src="js/controllers/copy-email-controller.js?v=20261231g"></script>
+  <script src="js/controllers/contribution-graph-controller.js?v=20261231g"></script>
 </body>
 </html>

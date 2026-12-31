@@ -101,7 +101,7 @@ button { color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer
   :root:not([data-theme="light"]) .icon-sun { display: block; }
   :root:not([data-theme="light"]) .icon-moon { display: none; }
 }
-.menu-button { order: 3; display: none; }
+.menu-button, .menu-extra { display: none; }
 
 /* Hero */
 .hero { padding: clamp(3rem, 7vw, 6rem) var(--gutter) 0; overflow-x: clip; text-align: center; }
@@ -117,8 +117,10 @@ button { color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer
 .deck-prev:hover { translate: -14px 0; }
 .deck-next:hover { translate: 14px 0; }
 .hero-screen img, .deck-side img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
-.hero-switch { display: flex; justify-content: safe center; gap: .3rem; width: fit-content; max-width: 100%; margin: 1.75rem auto 0; padding: .3rem; overflow-x: auto; scrollbar-width: none; border-radius: 99px; background: var(--control); }
-.hero-switch::-webkit-scrollbar { display: none; }
+.hero-switch { width: fit-content; max-width: 100%; margin: 1.75rem auto 0; padding: .3rem; border-radius: 99px; background: var(--control); }
+/* When the pills do not all fit, they fade out before the edge. showcase-controller.js sets the two sizes. */
+.hero-pills { --fade: linear-gradient(to right, transparent calc(var(--more-left, 0px) * .3), #000 var(--more-left, 0px), #000 calc(100% - var(--more-right, 0px)), transparent calc(100% - var(--more-right, 0px) * .3)); position: relative; display: flex; gap: .3rem; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 99px; -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+.hero-pills::-webkit-scrollbar { display: none; }
 .hero-switch button { flex: none; min-height: 44px; padding: 0 1.05rem; border: 0; border-radius: 99px; background: transparent; font-size: .9375rem; white-space: nowrap; transition: background .2s, color .2s; }
 .hero-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .hero-switch button:focus-visible { outline-offset: -3px; }
@@ -274,11 +276,34 @@ button { color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer
 }
 
 @media (max-width: 720px) {
-  .menu-button { display: block; min-height: 44px; padding: 0 .9rem; border: 0; border-radius: 99px; background: var(--control); font-weight: 500; }
-  .site-nav { position: absolute; top: 100%; left: 0; right: 0; display: none; padding: .5rem var(--gutter) 1.25rem; background: var(--bg); border-bottom: 1px solid var(--line); }
-  .site-nav.is-open { display: grid; }
-  .site-nav a { padding: .8rem 0; font-size: 1.35rem; font-weight: 600; }
+  /* Two lines that turn into a cross */
+  .menu-button { order: 3; position: relative; display: block; width: 44px; height: 44px; margin-right: -.6rem; padding: 0; border: 0; border-radius: 50%; background: none; }
+  .menu-button span { position: absolute; top: 21px; left: 12px; width: 20px; height: 2px; border-radius: 2px; background: currentColor; translate: 0 -4px; transition: translate .2s .2s ease-out, rotate .25s cubic-bezier(.4, 0, .2, 1); }
+  .menu-button span + span { translate: 0 4px; }
+  .menu-open .menu-button span { translate: 0 0; rotate: 45deg; transition: translate .2s ease-out, rotate .35s .15s cubic-bezier(.2, .7, .2, 1); }
+  .menu-open .menu-button span + span { rotate: -45deg; }
+
+  /* The menu unrolls from the header over the whole screen, then its links drop in one by one.
+     Closing plays faster and all at once, so it never holds anyone up. */
+  .site-header { transition: background .25s; }
+  .menu-open { overflow: hidden; } /* on the root only, or the sticky header loses its place */
+  .menu-open .site-header { background: var(--bg); }
+  .site-nav { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; height: calc(100vh - 56px); height: calc(100dvh - 56px); padding: 1.25rem var(--gutter) max(2rem, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; background: var(--bg); visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path .38s .06s cubic-bezier(.4, 0, .2, 1), visibility 0s .44s; }
+  .menu-open .site-nav { visibility: visible; clip-path: inset(0); transition: clip-path .55s cubic-bezier(.2, .7, .2, 1), visibility 0s; }
+  .site-nav > a { padding: .55rem 0; border-radius: 8px; font-size: 2.125rem; font-weight: 600; line-height: 1.2; letter-spacing: -.03em; }
   .site-nav a:hover, .site-nav a[aria-current] { background: none; }
+  .site-nav > a[aria-current], .site-nav > a:active { color: var(--link); }
+  .site-nav > * { opacity: 0; translate: 0 -18px; transition: opacity .16s, translate .3s ease-in; }
+  .menu-open .site-nav > * { opacity: 1; translate: none; transition: opacity .4s var(--wait) ease-out, translate .6s var(--wait) cubic-bezier(.2, .7, .2, 1); }
+  .site-nav > :nth-child(1) { --wait: .08s; }
+  .site-nav > :nth-child(2) { --wait: .13s; }
+  .site-nav > :nth-child(3) { --wait: .18s; }
+  .site-nav > :nth-child(4) { --wait: .23s; }
+  .site-nav > :nth-child(5) { --wait: .28s; }
+  .site-nav > :nth-child(6) { --wait: .36s; }
+  .menu-extra { display: grid; gap: .5rem; margin-top: auto; padding-top: 2rem; text-align: center; }
+  .site-nav .menu-extra .button, .site-nav .menu-extra .button:hover { min-height: 52px; background: var(--blue); color: #fff; font-size: 1.0625rem; }
+  .site-nav .menu-email { padding: .7rem 0; color: var(--muted); }
   .contact-tiles { grid-template-columns: minmax(0, 1fr); }
   .project-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .contribution-legend { margin-left: 0; }
@@ -329,5 +354,5 @@ button { color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: .01ms !important; }
+  *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; }
 }

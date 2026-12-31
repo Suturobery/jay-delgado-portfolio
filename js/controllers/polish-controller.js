@@ -12,7 +12,7 @@
     });
   });
 
-  const navLinks = [...document.querySelectorAll('.site-nav a')];
+  const navLinks = [...document.querySelectorAll('.site-nav a[href^="#"]')];
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {

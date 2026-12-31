@@ -54,5 +54,17 @@
     if (Math.abs(moved) > 45) show(current + (moved < 0 ? 1 : -1));
   }, { passive: true });
 
+  // Which way there are more pills to scroll to; the stylesheet fades that edge.
+  function markEdges() {
+    const left = pills.scrollLeft;
+    const right = pills.scrollWidth - pills.clientWidth - left;
+    pills.style.setProperty('--more-left', `${Math.min(44, Math.max(0, left))}px`);
+    pills.style.setProperty('--more-right', `${right < 2 ? 0 : Math.min(44, right)}px`);
+  }
+  pills.addEventListener('scroll', markEdges, { passive: true });
+  window.addEventListener('resize', markEdges);
+  document.fonts?.ready.then(markEdges); // the pills change width when the font arrives
+  markEdges();
+
   fillSides();
 }());

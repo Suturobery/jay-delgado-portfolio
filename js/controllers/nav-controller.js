@@ -1,14 +1,25 @@
-const menuBtn = document.getElementById('menu-btn');
-const mobileMenu = document.getElementById('site-nav');
+// CONTROLLER: the full-screen menu on small screens. The stylesheet plays the opening and closing;
+// this sets the state, keeps focus and scrolling inside the menu, and closes it.
+(function navController() {
+  const root = document.documentElement;
+  const button = document.getElementById('menu-btn');
+  const menu = document.getElementById('site-nav');
+  const page = document.getElementById('main-content');
+  if (!button || !menu) return;
 
-menuBtn?.addEventListener('click', () => {
-  const isOpen = mobileMenu.classList.toggle('is-open');
-  menuBtn.setAttribute('aria-expanded', String(isOpen));
-  menuBtn.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
-});
+  function setOpen(open) {
+    root.classList.toggle('menu-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    if (page) page.inert = open;
+  }
 
-mobileMenu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-  mobileMenu.classList.remove('is-open');
-  menuBtn.setAttribute('aria-expanded', 'false');
-  menuBtn.setAttribute('aria-label', 'Open navigation');
-}));
+  button.addEventListener('click', () => setOpen(!root.classList.contains('menu-open')));
+  document.querySelectorAll('.site-header a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !root.classList.contains('menu-open')) return;
+    setOpen(false);
+    button.focus();
+  });
+  window.matchMedia('(max-width: 720px)').addEventListener('change', () => setOpen(false));
+}());
