@@ -2,6 +2,7 @@
 // Any element with .gallery-thumb opens the viewer (js/controllers/gallery-controller.js).
 
 const webImage = (project, image) => `projects/${project.slug}/web/${image.file.replace('.png', '.webp')}`;
+const fullImage = (project, image) => `projects/${project.slug}/full/${image.file.replace('.png', '.webp')}`;
 
 function renderSwitch(project, i) {
   return `<button type="button" data-switch="${project.slug}" aria-pressed="${i === 0}">${project.shortTitle}</button>`;

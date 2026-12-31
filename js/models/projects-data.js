@@ -1,8 +1,9 @@
 // MODEL: project portfolio data, the single source of truth for the Projects section
 // and the project switcher in the hero (both rendered by js/views/projects-view.js).
 //
-// Screenshots live in /projects/<slug>/. Each PNG also has a lighter copy at
-// /projects/<slug>/web/<name>.webp, used on the page; the PNG opens in the viewer.
+// Screenshots live in /projects/<slug>/. Each PNG also has two WebP copies,
+// which are what visitors download: web/<name>.webp (1200 px wide) on the page and full/<name>.webp
+// (original size) in the viewer. `size` is the original width and height.
 //
 // featured: true  -> large row with every screen as a thumbnail
 // featured: false -> smaller card
@@ -27,13 +28,13 @@ const projectsData = [
     ],
     stack: ['TypeScript', 'Next.js', 'React', 'Electron', 'Prisma', 'MCP'],
     images: [
-      { file: 'studio-workspace.png', label: 'Studio workspace' },
-      { file: 'live-copilot-wipe.png', label: 'Live AI co-pilot and before/after wipe slider' },
-      { file: 'app-vfx-studio.png', label: 'VFX studio with 244 built-in effects' },
-      { file: 'tileset-level-mockup.png', label: 'Tileset picker and 2-layer level mockup' },
-      { file: 'app-ai-settings.png', label: 'One-click IDE setup and token-saver MCP' },
-      { file: 'app-timelapse-dialog.png', label: 'Speedpaint timelapse export (GIF and WebM)' },
-      { file: 'app-export-dialog.png', label: 'Godot 4 .tres, master atlas and Aseprite export' },
+      { file: 'studio-workspace.png', size: [1440, 860], label: 'Studio workspace' },
+      { file: 'live-copilot-wipe.png', size: [1200, 490], label: 'Live AI co-pilot and before/after wipe slider' },
+      { file: 'app-vfx-studio.png', size: [1440, 860], label: 'VFX studio with 244 built-in effects' },
+      { file: 'tileset-level-mockup.png', size: [1200, 490], label: 'Tileset picker and 2-layer level mockup' },
+      { file: 'app-ai-settings.png', size: [1440, 860], label: 'One-click IDE setup and token-saver MCP' },
+      { file: 'app-timelapse-dialog.png', size: [1440, 860], label: 'Speedpaint timelapse export (GIF and WebM)' },
+      { file: 'app-export-dialog.png', size: [1440, 860], label: 'Godot 4 .tres, master atlas and Aseprite export' },
     ],
   },
   {
@@ -53,10 +54,10 @@ const projectsData = [
     ],
     stack: ['Laravel 12', 'PHP 8.2', 'MySQL', 'Bootstrap', 'Tailwind CSS', 'Chart.js'],
     images: [
-      { file: 'superadmin-dashboard.png', label: 'Super admin dashboard' },
-      { file: 'students.png', label: 'Student management' },
-      { file: 'login.png', label: 'Login' },
-      { file: 'register.png', label: 'Register' },
+      { file: 'superadmin-dashboard.png', size: [1440, 900], label: 'Super admin dashboard' },
+      { file: 'students.png', size: [1440, 900], label: 'Student management' },
+      { file: 'login.png', size: [1440, 900], label: 'Login' },
+      { file: 'register.png', size: [1440, 900], label: 'Register' },
     ],
   },
   {
@@ -76,10 +77,10 @@ const projectsData = [
     ],
     stack: ['Laravel 13', 'PHP 8.3', 'MySQL', 'Pest'],
     images: [
-      { file: 'homepage.png', label: 'Homepage' },
-      { file: 'pos-terminal.png', label: 'POS terminal' },
-      { file: 'menu.png', label: 'Public menu' },
-      { file: 'admin-dashboard.png', label: 'Admin dashboard' },
+      { file: 'homepage.png', size: [1440, 900], label: 'Homepage' },
+      { file: 'pos-terminal.png', size: [1440, 900], label: 'POS terminal' },
+      { file: 'menu.png', size: [1440, 900], label: 'Public menu' },
+      { file: 'admin-dashboard.png', size: [1440, 900], label: 'Admin dashboard' },
     ],
   },
   {
@@ -99,12 +100,12 @@ const projectsData = [
     ],
     stack: ['Laravel 12', 'MySQL', 'Pusher', 'DomPDF', 'Bootstrap'],
     images: [
-      { file: 'homepage.png', label: 'Homepage' },
-      { file: 'attractions.png', label: 'Attractions index' },
-      { file: 'login.png', label: 'Login' },
-      { file: 'register.png', label: 'Tourist register' },
-      { file: 'admin-dashboard.png', label: 'Super admin dashboard' },
-      { file: 'tourists.png', label: 'Tourists list' },
+      { file: 'homepage.png', size: [1440, 900], label: 'Homepage' },
+      { file: 'attractions.png', size: [1440, 900], label: 'Attractions index' },
+      { file: 'login.png', size: [1440, 900], label: 'Login' },
+      { file: 'register.png', size: [1440, 900], label: 'Tourist register' },
+      { file: 'admin-dashboard.png', size: [1440, 900], label: 'Super admin dashboard' },
+      { file: 'tourists.png', size: [1440, 900], label: 'Tourists list' },
     ],
   },
   {
@@ -117,19 +118,19 @@ const projectsData = [
     description: 'Multi-role delivery management with real-time GPS tracking and PayMongo payments (test mode). Covers branches, inventory and containers, with PDF/Word reports.',
     stack: ['PHP', 'MySQL', 'Bootstrap', 'Leaflet.js', 'PayMongo API'],
     images: [
-      { file: 'home-page0.png', label: 'Homepage' },
-      { file: 'home-page1.png', label: 'Homepage, about and map' },
-      { file: 'home-page2.png', label: 'Homepage, why choose us' },
-      { file: 'home-page3.png', label: 'Homepage, customer reviews' },
-      { file: 'home-page4.png', label: 'Homepage, our story' },
-      { file: 'home-page5.png', label: 'Homepage, contact form' },
-      { file: 'home-page6.png', label: 'Homepage, footer' },
-      { file: 'login-page.png', label: 'Login' },
-      { file: 'register-page.png', label: 'Register' },
-      { file: 'user-dashboard.png', label: 'User dashboard' },
-      { file: 'driver-dashboard.png', label: 'Driver dashboard' },
-      { file: 'staff-dashboard.png', label: 'Staff dashboard' },
-      { file: 'admin-dashboard.png', label: 'Admin dashboard' },
+      { file: 'home-page0.png', size: [1886, 995], label: 'Homepage' },
+      { file: 'home-page1.png', size: [1913, 1000], label: 'Homepage, about and map' },
+      { file: 'home-page2.png', size: [1917, 1000], label: 'Homepage, why choose us' },
+      { file: 'home-page3.png', size: [1913, 998], label: 'Homepage, customer reviews' },
+      { file: 'home-page4.png', size: [1911, 998], label: 'Homepage, our story' },
+      { file: 'home-page5.png', size: [1914, 1001], label: 'Homepage, contact form' },
+      { file: 'home-page6.png', size: [1910, 726], label: 'Homepage, footer' },
+      { file: 'login-page.png', size: [1913, 959], label: 'Login' },
+      { file: 'register-page.png', size: [1908, 992], label: 'Register' },
+      { file: 'user-dashboard.png', size: [415, 891], label: 'User dashboard' },
+      { file: 'driver-dashboard.png', size: [418, 903], label: 'Driver dashboard' },
+      { file: 'staff-dashboard.png', size: [1914, 996], label: 'Staff dashboard' },
+      { file: 'admin-dashboard.png', size: [1898, 980], label: 'Admin dashboard' },
     ],
   },
   {
@@ -142,10 +143,10 @@ const projectsData = [
     description: 'Hostel operations covering bookings, staff scheduling, attendance and tasks. Has role-based dashboards, activity logging and automated database backups.',
     stack: ['PHP', 'MariaDB', 'JavaScript', 'Chart.js'],
     images: [
-      { file: 'ualchostel-admin-dashboard.png', label: 'Admin dashboard' },
-      { file: 'ualchostel-staff-dashboard.png', label: 'Staff dashboard' },
-      { file: 'ualchostel-login.png', label: 'Login' },
-      { file: 'ualchostel-register.png', label: 'Register' },
+      { file: 'ualchostel-admin-dashboard.png', size: [1915, 1002], label: 'Admin dashboard' },
+      { file: 'ualchostel-staff-dashboard.png', size: [1916, 1003], label: 'Staff dashboard' },
+      { file: 'ualchostel-login.png', size: [1917, 1001], label: 'Login' },
+      { file: 'ualchostel-register.png', size: [1914, 1004], label: 'Register' },
     ],
   },
   {
@@ -161,13 +162,13 @@ const projectsData = [
     description: 'An offline ID card app for schools, training centers and review centers. Manages students across institutions, imports Excel files and photos, and has a drag-and-drop template designer, QR codes and batch PDF/PVC printing.',
     stack: ['Laravel 13', 'PHP 8.3', 'SQLite', 'Alpine.js', 'Electron'],
     images: [
-      { file: 'designer.png', label: 'Template designer' },
-      { file: 'dashboard.png', label: 'Dashboard' },
-      { file: 'students.png', label: 'Student records' },
-      { file: 'generate.png', label: 'Generate IDs' },
-      { file: 'print-preview.png', label: 'Print preview' },
-      { file: 'gallery.png', label: 'Template gallery' },
-      { file: 'login.png', label: 'Sign in' },
+      { file: 'designer.png', size: [1440, 900], label: 'Template designer' },
+      { file: 'dashboard.png', size: [1440, 900], label: 'Dashboard' },
+      { file: 'students.png', size: [1440, 900], label: 'Student records' },
+      { file: 'generate.png', size: [1440, 900], label: 'Generate IDs' },
+      { file: 'print-preview.png', size: [1440, 900], label: 'Print preview' },
+      { file: 'gallery.png', size: [1440, 900], label: 'Template gallery' },
+      { file: 'login.png', size: [1440, 900], label: 'Sign in' },
     ],
   },
 ];

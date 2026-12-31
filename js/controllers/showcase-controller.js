@@ -15,6 +15,18 @@
   let touchX = null;
   const at = (index) => projectsData[(index + total) % total];
 
+  const loading = {};
+  function ready(project) {
+    if (!loading[project.slug]) {
+      const first = new Image();
+      first.src = webImage(project, project.images[0]);
+      loading[project.slug] = first.decode().catch(() => { delete loading[project.slug]; });
+    }
+    return loading[project.slug];
+  }
+  // Once the page itself has loaded, fetch the other screens in the deck.
+  window.addEventListener('load', () => projectsData.forEach(ready));
+
   function fillSides() {
     Object.entries(sides).forEach(([step, side]) => {
       const project = at(current + Number(step));
@@ -23,10 +35,17 @@
     });
   }
 
-  function show(index) {
+  // The next screen is decoded before the deck turns, so it never slides in half loaded.
+  async function show(index) {
     const direction = index > current ? 1 : -1;
     current = (index + total) % total;
     const project = at(current);
+    const turn = current;
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
+    const active = buttons[current];
+    pills.scrollTo({ left: active.offsetLeft - (pills.clientWidth - active.offsetWidth) / 2, behavior: 'smooth' });
+    await ready(project);
+    if (turn !== current) return; // another project was chosen meanwhile
     link.href = `#${project.slug}`;
     link.style.setProperty('--glow', project.color); // the light around the screen
     image.src = webImage(project, project.images[0]);
@@ -37,10 +56,6 @@
     deck.classList.remove('is-turning');
     void deck.offsetWidth; // restarts the turn animation
     deck.classList.add('is-turning');
-
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
-    const active = buttons[current];
-    pills.scrollTo({ left: active.offsetLeft - (pills.clientWidth - active.offsetWidth) / 2, behavior: 'smooth' });
   }
 
   buttons.forEach((button, i) => button.addEventListener('click', () => { if (i !== current) show(i); }));
